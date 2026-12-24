@@ -8,8 +8,8 @@ def calculate_risk_neutral_value(
     principal=1_000_000,
 ):
     """
-    Estimate the model-implied risk-neutral value of the
-    eight-quarter Phoenix note.
+    Estimate the model-implied risk-neutral value of a
+    Phoenix note.
 
     Quarterly cashflows are discounted using continuous
     compounding at the INR risk-free rate.
@@ -63,9 +63,9 @@ def calculate_risk_neutral_value(
     if n_paths == 0:
         raise ValueError("At least one path is required.")
 
-    if n_observations != 8:
+    if n_observations == 0:
         raise ValueError(
-            "Expected exactly eight quarterly observations."
+            "At least one observation is required."
         )
 
     if not (
@@ -83,7 +83,9 @@ def calculate_risk_neutral_value(
 
     tolerance = max(1e-8, principal * 1e-10)
 
-    if np.any(total_principal_per_path > principal + tolerance):
+    if np.any(
+        total_principal_per_path > principal + tolerance
+    ):
         raise ValueError(
             "Cumulative principal redemption exceeds initial principal."
         )
@@ -92,7 +94,9 @@ def calculate_risk_neutral_value(
     # 2. DISCOUNT FACTORS
     # --------------------------------------------------
 
-    payment_times = np.arange(1, 9) / 4.0
+    payment_times = (
+        np.arange(1, n_observations + 1) / 4.0
+    )
 
     discount_factors = np.exp(
         -risk_free_rate * payment_times
