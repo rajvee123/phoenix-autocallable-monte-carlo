@@ -1,0 +1,2 @@
+low_volatility,high_volatility,low_correlation,high_correlation,interaction_contrast,standard_error,confidence_interval_lower,confidence_interval_upper,z_statistic,two_sided_p_value,number_of_paths
+0.15,0.25,0.1,0.9,48623.39516752755,511.96742643279185,47619.93901171928,49626.851323335824,94.97361093130122,0.0,100000
