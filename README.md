@@ -459,7 +459,6 @@ The main experiment, convergence analysis, quanto sensitivity experiments, and u
 
 This repository is intended for academic research and educational purposes.
 
-The simulated structured product is hypothetical. The model outputs are not market quotations, investment recommendations, or representations of actual FinIQ product pricing.
 
 ## 14. Authors
 
